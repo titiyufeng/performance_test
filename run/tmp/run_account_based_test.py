@@ -25,7 +25,7 @@ def run_load_test(host=None, users=None, spawn_rate=None, run_time=None, headles
     run_time = run_time or RUN_TIME
     
     # 构建命令
-    cmd = f"locust -f locust_scripts/about_page_test.py --host={host} --users={users} --spawn-rate={spawn_rate} --run-time={run_time}"
+    cmd = f"locust -f locust_scripts/account_based_test.py --host={host} --users={users} --spawn-rate={spawn_rate} --run-time={run_time}"
     
     if headless:
         cmd += " --headless"
@@ -37,7 +37,7 @@ def run_load_test(host=None, users=None, spawn_rate=None, run_time=None, headles
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="运行 Locust 性能测试")
-    parser.add_argument("--host", help="http://192.168.25.98:8080")
+    parser.add_argument("--host", help="http://192.168.23.47:8080")
     parser.add_argument("--users", type=int, help="用户数")
     parser.add_argument("--spawn-rate", type=int, help="每秒新增用户数")
     parser.add_argument("--run-time", help="运行时间 (e.g., 10s, 5m, 1h)")

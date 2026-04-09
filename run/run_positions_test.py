@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Locust 性能测试启动脚本
+持仓查询接口性能测试启动脚本
 """
 
 import os
@@ -23,21 +23,21 @@ def run_load_test(host=None, users=None, spawn_rate=None, run_time=None, headles
     users = users or USERS
     spawn_rate = spawn_rate or SPAWN_RATE
     run_time = run_time or RUN_TIME
-    
+
     # 构建命令
-    cmd = f"locust -f locust_scripts/account_distribution_test.py --host={host} --users={users} --spawn-rate={spawn_rate} --run-time={run_time}"
-    
+    cmd = f"locust -f ../locust_scripts/vic/positions_test.py --host={host} --users={users} --spawn-rate={spawn_rate} --run-time={run_time}"
+
     if headless:
         cmd += " --headless"
-        
+
     cmd += f" --html={REPORT_PATH}"
     
     print(f"运行命令: {cmd}")
     os.system(cmd)
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="运行 Locust 性能测试")
-    parser.add_argument("--host", help="http://192.168.25.98:8080")
+    parser = argparse.ArgumentParser(description="运行持仓查询接口性能测试")
+    parser.add_argument("--host", help="目标主机地址，例如：https://bos-dev.vscl.net")
     parser.add_argument("--users", type=int, help="用户数")
     parser.add_argument("--spawn-rate", type=int, help="每秒新增用户数")
     parser.add_argument("--run-time", help="运行时间 (e.g., 10s, 5m, 1h)")

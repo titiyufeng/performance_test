@@ -19,7 +19,7 @@ class HomepageUser(HttpUser):
     @task
     def load_homepage(self):
         """访问"/"接口"""
-        self.client.get("/", params={"accout_id": self.account_id})
+        self.client.get("/", params={"accout_id": self.account_id}, name="/")
 
 
 class AboutUser(HttpUser):
@@ -32,7 +32,7 @@ class AboutUser(HttpUser):
     @task
     def load_about(self):
         """访问"/about"接口"""
-        self.client.get("/about", params={"accout_id": self.account_id})
+        self.client.get("/about", params={"accout_id": self.account_id}, name="/about")
 
 
 class ContractUser(HttpUser):
@@ -46,4 +46,4 @@ class ContractUser(HttpUser):
     @task
     def load_contract(self):
         """访问"/contract"接口"""
-        self.client.get("/contract", params={"accout_id": self.account_id})
+        self.client.get("/contract", params={"accout_id": self.account_id}, name="/contract")

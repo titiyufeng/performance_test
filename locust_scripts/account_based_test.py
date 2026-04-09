@@ -18,15 +18,15 @@ class AccountBasedUser(HttpUser):
     
     @task(1)
     def load_homepage(self):
-        """3个账户访问"/"接口"""
-        self.client.get("/", params={"accout_id": self.account_id})
+        """3 个账户访问"/"接口"""
+        self.client.get("/", params={"accout_id": self.account_id}, name="/")
 
-    @task(1)
-    def load_about(self):
-        """3个账户访问"/about"接口"""
-        self.client.get("/about", params={"accout_id": self.account_id})
-
-    @task(1)
-    def load_contact(self):
-        """3个账户访问"/contract"接口"""
-        self.client.get("/contract", params={"accout_id": self.account_id})
+    # @task(1)
+    # def load_about(self):
+    #     """3个账户访问"/about"接口"""
+    #     self.client.get("/about", params={"accout_id": self.account_id})
+    #
+    # @task(1)
+    # def load_contact(self):
+    #     """3个账户访问"/contract"接口"""
+    #     self.client.get("/contract", params={"accout_id": self.account_id})

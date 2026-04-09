@@ -11,7 +11,7 @@ class EqualWeightUser(HttpUser):
     @task(1)
     def load_homepage(self):
         """加载首页"""
-        self.client.get("/sfsdf")
+        self.client.get("/")
 
     @task(1)
     def load_about(self):
