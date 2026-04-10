@@ -6,55 +6,73 @@
 import requests
 import json
 import time
+import random
 from datetime import datetime
 
 def test_place_order():
     """
-    测试订单提交接口
+    测试订单提交接口 (CCP 移动端)
     """
-    url = "https://bos-dev.vscl.net/ccp/order/place"
+    url = "https://ccp-dev.vscl.net/order/place"
     
     params = {
+        "platform": "iOS",
+        "device": "iPhone17,3",
+        "userKnownDeviceModel": "iPhone 16",
+        "deviceId": "B062A7FB-44D4-4C91-BA15-87AC8D05D7B3",
+        "appVer": "2.5.0",
+        "osVersion": "26.3.1",
+        "screenH": 2556,
+        "screenW": 1179,
+        "channel": "default",
         "lang": "zh_CN"
     }
     
     headers = {
-        "authorization": "0b14bd74dfe44adda59fbc54a468edb9",
-    }
-    
-    cookies = {
-        "_c_WBKFRo": "WNYowoDaiZZsj72ykMWVslWIRtsmSXsJZyD6L4yP",
-        "_nb_ioWEgULi": "",
-        "acw_tc": "2f56e7a517757147388045969e4cb82abaf483a00464fb874b45dc62e60b8a",
-        "JSESSIONID": "5FD92A2B5B12DD1F08206E389E95439E"
+        "user-agent": "Dart/3.8 (dart:io)",
+        "connection": "Keep-Alive",
+        "keep-alive": "timeout=5, max=1000",
+        "host": "ccp-dev.vscl.net",
+        "authorization": "9f0974a32c834c9dbb80a98c9c77d168",
+        "trade-token": "00612673560166559744",
+        "content-type": "application/json",
+        "api-source":"APP"
     }
     
     payload = {
-        "accountId": "VA70009",
         "contractId": "00305006428345614336",
         "orderType": "LIMIT",
-        "price": 66599,
-        "quantity": 0.004,
-        "timeInForce": "GTC",
-        "onlyRth": True,
-        "otc": False,
         "side": "BUY",
-        "orderSource": "AGENT",
+        "quantity": {
+            "value": 1,
+            "offset": 3
+        },
+        "price": {
+            "value": 665891,
+            "offset": 1
+        },
+        "stopPrice": None,
+        "trailingAmtUnit": None,
+        "pegDifferent": None,
+        "limitOffset": None,
+        "timeInForce": "GTC",
+        "onlyRth": False,
+        "orderId": None,
+        "accountId": "VA70009",
         "timestamp": int(time.time() * 1000),
-        "nonce": "TXN_20260409_7QMUOT",
-        "signature": "e9d476a05cba1d9f44f1ede5be25f13d9114260444c965f5bc1d6d9f8e8f56df"
+        "nonce": f"TXN_20260410_{random.randint(1000, 9999)}",
+        "signature": "1d2d12ea03e4f365b936512392ea14301693a60ba7615b957d2532db7e7c60c3"
     }
     
     print(f"\n{'='*60}")
     print(f"请求时间: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print(f"{'='*60}")
     print(f"\n请求 URL: {url}")
-    print(f"请求参数: {json.dumps(params, ensure_ascii=False, indent=2)}")
+    print(f"\n查询参数:")
+    for key, value in params.items():
+        print(f"  {key}: {value}")
     print(f"\n请求头:")
     for key, value in headers.items():
-        print(f"  {key}: {value}")
-    print(f"\nCookies:")
-    for key, value in cookies.items():
         print(f"  {key}: {value}")
     print(f"\n请求体:")
     print(json.dumps(payload, ensure_ascii=False, indent=2))
@@ -68,7 +86,6 @@ def test_place_order():
             url,
             params=params,
             headers=headers,
-            cookies=cookies,
             json=payload
         )
         
